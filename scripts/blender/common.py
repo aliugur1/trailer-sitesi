@@ -374,10 +374,12 @@ def orbit(folder, frames):
     """Frames for the showcase video: the camera swings from the front quarter round to the rear quarter."""
     scene, cam = camera_rig()
     scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
+    scene.render.engine = "BLENDER_EEVEE"  # Cycles needs ~13 s a frame here, far too slow for 405 frames
+    scene.eevee.taa_render_samples = 32
     for i in range(frames):
         k = i / (frames - 1)
         angle = math.radians(-52 + 104 * (k * k * (3 - 2 * k) * 0.5 + k * 0.5))
-        shoot(scene, cam, (-20 * math.cos(angle), 20 * math.sin(angle), 6.2 - 1.6 * k), Path(folder).resolve() / f"{i + 1:04d}.png")
+        shoot(scene, cam, (-23 * math.cos(angle), 23 * math.sin(angle), 6.8 - 1.8 * k), Path(folder).resolve() / f"{i + 1:04d}.png")
 
 
 def check(path, lay):

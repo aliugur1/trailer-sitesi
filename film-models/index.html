@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #13161b; }
+      #root { position: relative; width: 1920px; height: 1080px; font-family: "Archivo Black", sans-serif; }
+      video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; transform: scale(1.06); transform-origin: 50% 100%; } /* trims the horizon line */
+      /* title blocks stuck to the left edge, as in film/SPEC.md */
+      .title { position: absolute; left: 0; top: 90px; z-index: 2; }
+      .title > div { background: #13161b; color: #fff; padding: 36px 72px 36px 96px; }
+      .title h2 { font-weight: 400; font-size: 118px; line-height: 1; letter-spacing: -0.01em; }
+      .title h2 em { color: #ffc400; font-style: normal; }
+      .title p { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 52px; margin-top: 20px; }
+      #end { position: absolute; inset: 0; z-index: 3; }
+      #end-bg { position: absolute; inset: 0; background: #ffc400; color: #13161b; padding: 260px 160px; }
+      #end-bg h1 { font-weight: 400; font-size: 210px; line-height: 0.95; letter-spacing: -0.02em; }
+      #end-bg span { display: inline-block; margin-top: 72px; background: #13161b; color: #ffc400; font-size: 72px; line-height: 1; padding: 30px 64px; border-radius: 999px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.5" data-width="1920" data-height="1080">
+      <video id="v-tipper" class="clip" src="assets/tipper.mp4" data-start="0" data-duration="4.5" data-track-index="0" muted playsinline></video>
+      <video id="v-lowbed" class="clip" src="assets/lowbed.mp4" data-start="4.5" data-duration="4.5" data-track-index="0" muted playsinline></video>
+      <video id="v-curtain" class="clip" src="assets/curtain.mp4" data-start="9" data-duration="4.5" data-track-index="0" muted playsinline></video>
+
+      <div id="t-tipper" class="title clip" data-start="0" data-duration="4.5" data-track-index="1">
+        <div><h2><em>DAMPER.</em></h2><p>12,5 m · 28 m³ · 33 t</p></div>
+      </div>
+      <div id="t-lowbed" class="title clip" data-start="4.5" data-duration="4.5" data-track-index="1">
+        <div><h2><em>LOWBED.</em></h2><p>13,6 m · 0,95 m zemin · 50 t</p></div>
+      </div>
+      <div id="t-curtain" class="title clip" data-start="9" data-duration="4.5" data-track-index="1">
+        <div><h2><em>TENTELİ.</em></h2><p>13,6 m · 92 m³ · 27 t</p></div>
+      </div>
+
+      <div id="end" class="clip" data-start="13.2" data-duration="2.3" data-track-index="2">
+        <div id="end-bg"><h1>NOVA<br />TREYLER</h1><span>Teklif Al</span></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      for (const [id, start] of [["#t-tipper", 0], ["#t-lowbed", 4.5], ["#t-curtain", 9]]) {
+        tl.fromTo(`${id} > div`, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "power3.out" }, start + 0.3);
+        tl.fromTo(`${id} > div`, { clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 100%)", duration: 0.2, ease: "power2.in", immediateRender: false }, start + 4.2);
+      }
+      tl.fromTo("#end-bg", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.5, ease: "power3.inOut" }, 13.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

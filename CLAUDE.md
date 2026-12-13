@@ -29,3 +29,4 @@ Kurallar: "treyler" (dorse değil), tek CTA etiketi "Teklif Al", metinde em-dash
 - [ ] Gerçek cihazda kare hızı ölçümü (yalnızca yazılım çizicide denendi) ve 3D yükünün düşük seviye telefonda sınanması
 - [ ] Canlıya alırken: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, istenirse `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` ortam değişkenleri; KVKK metni hukuk onayı
 - [x] Damper, lowbed ve tenteli için özgün GLB modelleri (`scripts/blender/`, `blender -b -P scripts/blender/tipper.py`); tenteli yalnız ürün sayfasında (`viewerOnly`), yapılandırıcı kodla çizer. Model değişince `npm run stills` ve `npm run catalog` (57 test)
+- [x] Modelleri gösteren 15 sn sessiz video: `docs/modeller.mp4`. Yeniden üretmek için her betiği `-- --orbit <klasör>` ile çalıştır, ffmpeg ile `film-models/assets/<ad>.mp4` yap, `film-models/` içinde `npx hyperframes render`
