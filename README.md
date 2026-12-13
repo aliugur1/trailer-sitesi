@@ -27,7 +27,7 @@ npm run brand-check # yalnızca content/ değişince tüm sayfaların yeni marka
 | İngilizce | `content/i18n/en.ts` (anahtar: Türkçe metin; Türkçe değişirse anahtar da değişir) |
 | Renk ve yazı tipi | `app/globals.css` `:root`, yazı tipleri `public/fonts/` |
 | Görseller | `public/img/` |
-| Gerçek 3D modeller | `public/models/` + `lib/three/models.config.js` |
+| Gerçek 3D modeller | `public/models/` + `lib/three/models.config.js`. Damper, lowbed ve tenteli modelleri özgündür (hazır model yok), `scripts/blender/` betikleriyle yeniden üretilir: `blender -b -P scripts/blender/tipper.py` (`lowbed.py`, `curtain.py`). |
 
 Marka değişince: `content/site.ts` (`ad`, `slug`, `isaret`, iletişim) ve diğer content dosyaları güncellenir, sonra `npm run stills` ve `npm run catalog` çalıştırılır (3D modeldeki yazı ve görseller markayı taşır), `public/img/logo.svg` değiştirilir.
 

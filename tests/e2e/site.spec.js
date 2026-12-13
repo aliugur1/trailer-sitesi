@@ -103,6 +103,14 @@ test('GLB override: ?glb= ile gerçek model sahneye girer, hatalı dosyada örne
   await expect(page.locator('#stage')).toHaveAttribute('data-model', 'glb');
   await page.goto('/urun/duz/?glb=/models/ornek.glb');
   await expect(page.locator('.viewer')).toHaveAttribute('data-model', 'glb');
+  for (const slug of ['damper', 'lowbed', 'tenteli']) {
+    await page.goto(`/urun/${slug}/`);
+    await expect(page.locator('.viewer')).toHaveAttribute('data-model', 'glb');
+  }
+  // tenteli viewerOnly: yapılandırıcı uzunluk ve dingile göre kodla çizmeye devam eder
+  await openHome(page);
+  await page.locator('#config .cfg-group[data-step="1"] button:text-is("Tenteli")').dispatchEvent('click');
+  await expect(page.locator('#stage')).toHaveAttribute('data-model', 'procedural');
   await openHome(page, '/?glb=/models/yok.glb');
   await expect(page.locator('#stage')).toHaveAttribute('data-model', 'procedural');
 });

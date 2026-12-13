@@ -18,3 +18,4 @@ film/.hyperframes
 .agents/
 .playwright-mcp/
 .claude/skills/
+__pycache__/

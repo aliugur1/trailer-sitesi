@@ -8,6 +8,7 @@ import { mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { GALLERY } from '../content/gallery.ts';
 import { PRODUCTS } from '../content/site.ts';
+import { MODELS } from '../lib/three/models.config.js';
 
 const OUT = process.env.STILLS_OUT ?? 'public';
 const PORT = 5199;
@@ -22,7 +23,8 @@ async function viewerShot(file, { w, h, query, transparent }) {
   const [slug, ...rest] = query;
   await page.goto(`${base}/urun/${slug}/?still&${rest.join('&')}`);
   await page.addStyleTag({ content: FULL + 'body *{visibility:hidden!important}.viewer,.viewer *{visibility:visible!important}' + (transparent ? 'html,body,.viewer{background:transparent!important}' : '') });
-  await page.waitForSelector('.viewer[data-ready]');
+  const viewer = MODELS[slug] ? '.viewer[data-ready][data-model="glb"]' : '.viewer[data-ready]';
+  await page.waitForSelector(viewer);
   await page.waitForTimeout(700); // yeniden boyutlanma ve doku yüklemesi otursun
   const path = join(OUT, file);
   await mkdir(dirname(path), { recursive: true });

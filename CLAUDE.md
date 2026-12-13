@@ -28,3 +28,4 @@ Kurallar: "treyler" (dorse değil), tek CTA etiketi "Teklif Al", metinde em-dash
 - [x] Vercel geçici önizleme denendi (`vercel deploy --temporary`, 60 dk, kalıcı değil); kalıcı için `vercel login` + `vercel` (preview), üretim ayrıca onay
 - [ ] Gerçek cihazda kare hızı ölçümü (yalnızca yazılım çizicide denendi) ve 3D yükünün düşük seviye telefonda sınanması
 - [ ] Canlıya alırken: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FORM_ENDPOINT`, istenirse `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` ortam değişkenleri; KVKK metni hukuk onayı
+- [x] Damper, lowbed ve tenteli için özgün GLB modelleri (`scripts/blender/`, `blender -b -P scripts/blender/tipper.py`); tenteli yalnız ürün sayfasında (`viewerOnly`), yapılandırıcı kodla çizer. Model değişince `npm run stills` ve `npm run catalog` (57 test)
